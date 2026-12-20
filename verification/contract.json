@@ -1,0 +1,8 @@
+{
+  "scope": "邮件 MIME 附件安全提取：拦截路径穿越（../、/）、阻止高危可执行扩展名（.exe/.bat/.sh）与单附件字节上限。",
+  "domain": "安全文档附件、路径穿越文件名、可执行后缀拦截与字节上限组合。",
+  "mutant": [
+    "size_bytes > max_bytes",
+    "size_bytes >= max_bytes"
+  ]
+}
