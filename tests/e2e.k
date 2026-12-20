@@ -19,5 +19,12 @@ fn main() {
     // 03: zero-byte safe attachment
     let r0 = mail_attachment::save_part("empty.txt", 0, 100, out);
     assert(r0.ok && r0.saved_bytes == 0);
+    // diagnostic coverage
+    assert(mail_attachment::attachment_diagnostic(0) == "ok");
+    assert(mail_attachment::attachment_diagnostic(1) == "unsafe_attachment_filename");
+    assert(mail_attachment::attachment_diagnostic(2) == "blocked_executable_extension");
+    assert(mail_attachment::attachment_diagnostic(3) == "attachment_size_limit_exceeded");
+    assert(mail_attachment::attachment_diagnostic(99) == "unknown_attachment_error");
+    assert(mail_attachment::attachment_diagnostic(-1) == "unknown_attachment_error");
     print("E2E OK");
 }
