@@ -1,6 +1,6 @@
 # k-mail-attachment
 
-K0534 · 附件提取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0534 · 附件提取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 邮件 MIME 附件安全提取：拦截路径穿越（../、/）、阻止高危可执行扩展名（.exe/.bat/.sh）与单附件字节上限。
 
@@ -11,7 +11,7 @@ K0534 · 附件提取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_attachment;`：
 
 ```sh
-k add kense-labs/k-mail-attachment --version "^0.1.0"
+k add kense-labs/k-mail-attachment --version "^0.1.1"
 k lock
 k audit
 ```
