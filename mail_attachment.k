@@ -1,6 +1,6 @@
 namespace mail_attachment;
 import std;
-import .internal.core;
+import .internal.mail_attachment_core;
 
 struct SavePartResult {
     ok:          bool = false,
@@ -22,10 +22,10 @@ fn save_part(
     max_bytes:      i64,
     clean_name_out: u8[>..]&,
 ) -> SavePartResult {
-    if !core::safe_filename(filename) {
+    if !mail_attachment_core::safe_filename(filename) {
         return SavePartResult { ok: false, rc: 1, .. };
     }
-    if core::blocked_ext(filename) {
+    if mail_attachment_core::blocked_ext(filename) {
         return SavePartResult { ok: false, rc: 2, .. };
     }
     if size_bytes < 0 || max_bytes < 0 || size_bytes > max_bytes {

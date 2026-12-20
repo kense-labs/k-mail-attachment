@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_attachment_core;
 import std;
 
 fn ends_ci(s: const u8[:], suf: const u8[:]) -> bool {
