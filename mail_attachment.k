@@ -8,7 +8,7 @@ struct SavePartResult {
     saved_bytes: i64  = 0,
 }
 
-fn attachment_diagnostic(rc: i64) -> const u8[:] {
+inline fn attachment_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsafe_attachment_filename"; }
     if rc == 2 { return "blocked_executable_extension"; }
@@ -16,7 +16,7 @@ fn attachment_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_attachment_error";
 }
 
-fn save_part(
+inline fn save_part(
     filename:       const u8[:],
     size_bytes:     i64,
     max_bytes:      i64,
